@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akshat Srivastava</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:opsz,wght@14..32,400;14..32,500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #f5f5f0;
+      font-family: 'Inter', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ── Layout ── */
+    .page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 600px;
+      padding-top: 20px;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 38px;
+      margin-bottom: 80px;
+    }
+
+    .site-name {
+      font-family: 'Space Mono', 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 22px;
+      letter-spacing: 0.2px;
+      color: #73726b;
+      font-style: normal;
+      font-feature-settings: 'liga' 0;
+    }
+
+    .nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      height: 38px;
+      padding: 4px;
+      border-radius: 19px;
+    }
+
+    .nav-link {
+      font-family: 'Space Mono', 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 22px;
+      letter-spacing: 0.2px;
+      font-feature-settings: 'liga' 0;
+      cursor: pointer;
+    }
+
+    .nav-link.active  { color: #141413; }
+    .nav-link.inactive { color: #73726b; }
+
+    /* ── Description ── */
+    .description {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 80px;
+    }
+
+    .quote {
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 500;
+      color: #141413;
+    }
+
+    .bio {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: #3d3d3a;
+      letter-spacing: 0.2px;
+      font-feature-settings: 'liga' 0;
+    }
+
+    .bio strong {
+      font-weight: 500;
+    }
+
+    /* ── Section ── */
+    .section {
+      margin-bottom: 80px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      height: 22px;
+      margin-bottom: 40px;
+    }
+
+    .section-label {
+      font-family: 'Space Mono', 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 22px;
+      letter-spacing: 0.2px;
+      color: #73726b;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .section-line {
+      flex: 1;
+      min-width: 1px;
+      border: none;
+      border-top: 1.5px dashed #cbc9bf;
+    }
+
+    /* ── Entry row ── */
+    .entry {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .entry + .entry {
+      margin-top: 40px;
+    }
+
+    .entry-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .entry-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #e8e7e0;
+    }
+
+    .entry-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .entry-name {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: #141413;
+      letter-spacing: 0.2px;
+      font-feature-settings: 'liga' 0;
+      white-space: nowrap;
+    }
+
+    .entry-role {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: #73726b;
+      letter-spacing: 0.2px;
+      font-feature-settings: 'liga' 0;
+      white-space: nowrap;
+    }
+
+    .entry-year {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: #73726b;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      font-feature-settings: 'liga' 0;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      width: 600px;
+      border-top: 1px solid #d4d3ca;
+      padding: 20px 0;
+      margin-bottom: 20px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 30px;
+    }
+
+    .footer-time {
+      font-family: 'Space Mono', 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 22px;
+      letter-spacing: 0.2px;
+      color: #73726b;
+      font-feature-settings: 'liga' 0;
+    }
+
+    .footer-social {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+    }
+
+    .footer-social img {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="container">
+
+      <!-- Header -->
+      <header class="header">
+        <span class="site-name">AKSHAT SRIVASTAVA</span>
+        <nav class="nav">
+          <a class="nav-link active" href="#">ABOUT</a>
+          <a class="nav-link inactive" href="#">VIBES</a>
+        </nav>
+      </header>
+
+      <!-- Description -->
+      <section class="description">
+        <p class="quote">"Great design makes the right choice feel obvious"</p>
+        <p class="bio">
+          A Senior Product Designer living in <strong>Bengaluru, India,</strong>
+          currently leading design for browsing experience at <strong>Meesho.</strong>
+          I believe great design is about having <strong>curiosity</strong> to know root of the
+          problem and <strong>obsession</strong> to find solutions that are simple and scalable.
+        </p>
+      </section>
+
+      <!-- Experience -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-label">EXPERIENCE</span>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-left">
+            <div class="entry-icon">
+              <img src="https://www.figma.com/api/mcp/asset/e3a68598-f839-470f-b48b-1f6a13c8bfeb" alt="Meesho">
+            </div>
+            <span class="entry-name">Meesho</span>
+            <span class="entry-role">Senior Product Designer</span>
+          </div>
+          <span class="entry-year">2023 - Present</span>
+        </div>
+
+        <div class="entry">
+          <div class="entry-left">
+            <div class="entry-icon">
+              <img src="https://www.figma.com/api/mcp/asset/36ebcf24-2001-4d0d-9657-ac44cc8541ae" alt="Flipkart">
+            </div>
+            <span class="entry-name">Flipkart</span>
+            <span class="entry-role">Product Designer I</span>
+          </div>
+          <span class="entry-year">2022 – 2023</span>
+        </div>
+
+        <div class="entry">
+          <div class="entry-left">
+            <div class="entry-icon">
+              <img src="https://www.figma.com/api/mcp/asset/bc6ddf13-dcc5-49da-a579-8df25bfb5b32" alt="Razorpay">
+            </div>
+            <span class="entry-name">Razorpay</span>
+            <span class="entry-role">Product Design Intern</span>
+          </div>
+          <span class="entry-year">2021</span>
+        </div>
+
+        <div class="entry">
+          <div class="entry-left">
+            <div class="entry-icon">
+              <img src="https://www.figma.com/api/mcp/asset/fa0b7537-a924-47c2-bff8-93894bb40536" alt="Cactus">
+            </div>
+            <span class="entry-name">Cactus</span>
+            <span class="entry-role">Product Design Intern</span>
+          </div>
+          <span class="entry-year">2021</span>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-label">EDUCATION</span>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-left">
+            <div class="entry-icon">
+              <img src="https://www.figma.com/api/mcp/asset/955015a8-d75f-4b75-a51c-0888f899f100" alt="IIT Roorkee">
+            </div>
+            <span class="entry-name">IIT Roorkee</span>
+            <span class="entry-role">Bachelor of Technology</span>
+          </div>
+          <span class="entry-year">2018 – 2022</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <span class="footer-time" id="clock"></span>
+        <div class="footer-social">
+          <a href="https://linkedin.com" target="_blank" rel="noopener">
+            <img src="https://www.figma.com/api/mcp/asset/56de549f-f08b-4977-8678-0fb545aefb3d" alt="LinkedIn">
+          </a>
+          <a href="https://x.com" target="_blank" rel="noopener">
+            <img src="https://www.figma.com/api/mcp/asset/9f4d51d8-5078-489c-afd1-d2b7fd86d9b0" alt="X">
+          </a>
+          <a href="https://github.com" target="_blank" rel="noopener">
+            <img src="https://www.figma.com/api/mcp/asset/3e0c7356-d1d5-4529-af87-fffff2299327" alt="GitHub">
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const ist = new Date(utc + (5.5 * 3600000));
+      const h = String(ist.getHours()).padStart(2, '0');
+      const m = String(ist.getMinutes()).padStart(2, '0');
+      const s = String(ist.getSeconds()).padStart(2, '0');
+      document.getElementById('clock').textContent = 'BENGALURU ' + h + ':' + m + ':' + s;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
